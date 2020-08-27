@@ -1,0 +1,8 @@
+.cache/
+.local/
+!.local/bin/
+!.local/wall.png
+.viminfo
+.Xauthority
+
+.zcompdump

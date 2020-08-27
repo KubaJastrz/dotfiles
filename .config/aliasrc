@@ -1,0 +1,19 @@
+#!/bin/sh
+
+alias sudo='sudo '
+
+# shortcuts
+alias e="$EDITOR"
+alias p='sudo pacman'
+
+# defaults
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -al'
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -v'
+alias mkd='mkidr -pv'
+alias grep='grep --color=auto'
+alias cal='cal -m'
+
+mcd() { mkdir $1; cd $1 ;}
