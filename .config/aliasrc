@@ -4,6 +4,7 @@ alias sudo='sudo '
 
 # shortcuts
 alias e="$EDITOR"
+alias v='vim'
 alias p='sudo pacman'
 
 # defaults
@@ -16,4 +17,20 @@ alias mkd='mkidr -pv'
 alias grep='grep --color=auto'
 alias cal='cal -m'
 
+# reloads
+alias r-alias="source $HOME/.config/aliasrc"
+
+# git
+alias g='git'
+alias ga='git add'
+alias ga.='git add .'
+alias gs='git status'
+alias co-'git checkout'
+alias gl='git pull'
+alias gp='git push'
+alias gpu='git push -u origin HEAD'
+alias gpn='git push --no-verify'
+alias gpnu='git push -u origin HEAD --no-verify'
+
+alias path='echo -e ${PATH//:/\\n}'
 mcd() { mkdir $1; cd $1 ;}
