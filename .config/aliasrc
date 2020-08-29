@@ -19,6 +19,8 @@ alias cal='cal -m'
 
 # reloads
 alias r-alias="source $HOME/.config/aliasrc"
+alias r-profile="source $HOME/.profile"
+alias r-zsh="source $HOME/.config/zsh/.zshrc"
 
 # git
 alias g='git'

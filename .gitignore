@@ -1,8 +1,17 @@
-.cache/
-.local/
-!.local/bin/
-!.local/wall.png
-.viminfo
-.Xauthority
+/*
 
 .zcompdump
+*.log
+
+!.gitignore
+!.profile
+!.zprofile
+!.xinitrc
+!.xprofile
+
+!.local/
+.local/*
+!.local/bin/
+.local/bin/private/
+
+!.config/
