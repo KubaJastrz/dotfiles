@@ -21,3 +21,4 @@ bspc config pointer_follows_focus false
 # autostart
 pgrep -x sxhkd > /dev/null || sxhkd &
 $HOME/.config/polybar/launch.sh &
+dunst &

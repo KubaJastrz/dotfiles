@@ -50,7 +50,7 @@ font-2 = Material Design Icons:style=Regular:size=10;0
 
 modules-left = bspwm xwindow
 modules-center = 
-modules-right = filesystem wlan battery date powermenu
+modules-right = wlan battery date powermenu
 
 tray-position = right
 tray-padding = 2
