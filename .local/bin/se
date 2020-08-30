@@ -1,11 +1,16 @@
 #!/bin/sh
 
 dir=$1
+ignores="$HOME/.config/chromium/*"
+
+list() {
+	find $@ -type f -not \( -path "$ignores" -prune \)
+}
 
 if [ -z "$dir" ]; then
-	file=$(du -a ~/.local/bin/* ~/.config/* | cut -f2 | fzf -q "$1")
+	file=$(list ~/.local/bin/* ~/.config/* | cut -f2 | fzf -q "$dir")
 else
-	file=$(du -a $1 -d 1 | cut -f2 | fzf -q "$1")
+	file=$(list "$dir" | cut -f2 | fzf -q "$dir")
 fi
 
 [ $? -eq 0 ] && $EDITOR $file
