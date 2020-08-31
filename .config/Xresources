@@ -16,9 +16,9 @@
 *color15: #c0c0c0
 
 *background:    #1c2027
-*backgroundAlt: #43464e
+*backgroundAlt: #2c3037
 *foreground:    #cfcfd9
-*foregroundAlt: #a5a6b0
+*foregroundAlt: #bfbfc9
 
 urxvt*scrollBar: off
 urxvt*font: xft:Iosevka Term:size=10:antialias=true

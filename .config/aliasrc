@@ -1,11 +1,13 @@
 #!/bin/sh
 
+# enable aliases with sudo
 alias sudo='sudo '
 
 # shortcuts
 alias e="$EDITOR"
 alias v='vim'
 alias p='sudo pacman'
+alias :q='exit'
 
 # defaults
 alias ls='ls --color=auto --group-directories-first'
