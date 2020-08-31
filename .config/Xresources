@@ -20,6 +20,6 @@
 *foreground:    #cfcfd9
 *foregroundAlt: #a5a6b0
 
-urxvt.scrollBar: off
-urxvt.font: xft:Iosevka Term:size=10:antialias=true
-urxvt.allow_bold: true
+urxvt*scrollBar: off
+urxvt*font: xft:Iosevka Term:size=10:antialias=true
+urxvt*allow_bold: true
