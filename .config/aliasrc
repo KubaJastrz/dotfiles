@@ -19,6 +19,9 @@ alias mkd='mkidr -pv'
 alias grep='grep --color=auto'
 alias cal='cal -m'
 
+# renames
+alias vscode='/usr/bin/code'
+
 # reloads
 alias r-alias="source $HOME/.config/aliasrc"
 alias r-profile="source $HOME/.profile"
