@@ -22,7 +22,3 @@ export FZF_DEFAULT_OPTS='--height=20 --reverse'
 
 # Start graphical server on tty1 if not already running
 [ "$(tty)" = "/dev/tty1" ] && ! pidof Xorg >/dev/null 2>&1 && exec startx
-
-# Set up nvm
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"

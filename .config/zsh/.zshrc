@@ -35,3 +35,7 @@ autoload edit-command-line
 zle -N edit-command-line
 bindkey '^e' edit-command-line
 
+# Set up nvm
+export NVM_LAZY_LOAD=true
+export NVM_LAZY_LOAD_EXTRA_COMMANDS=('yarn')
+source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/zsh-nvm/zsh-nvm.plugin.zsh"

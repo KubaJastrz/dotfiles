@@ -25,7 +25,7 @@ alias vscode='/usr/bin/code'
 # reloads
 alias r-alias="source $HOME/.config/aliasrc"
 alias r-profile="source $HOME/.profile"
-alias r-zsh="source $HOME/.config/zsh/.zshrc"
+alias r-zsh="exec zsh"
 alias r-wm="bspc wm -r"
 
 # git
