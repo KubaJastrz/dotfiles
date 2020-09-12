@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Add ~/.local/bin to $PATH
-export PATH="$PATH:$(du "$HOME/.local/bin/" | cut -f2 | tr '\n' ':' | sed 's/:*$//')"
+export PATH="$PATH:$(find "$HOME/.local/bin" -type d | cut -f2 | tr '\n' ':' | sed 's/:*$//')"
 
 # Default programs
 export EDITOR="vim"
@@ -13,11 +13,10 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 
 # Clean up
-export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
-export NVM_DIR="$HOME/.config/nvm"
+export ZDOTDIR="${XDG_CONFIG_HOME}/zsh"
+export NVM_DIR="${XDG_CONFIG_HOME}/.config/nvm"
 
 # Program settings
-export FZF_DEFAULT_COMMAND='ag --hidden --ignore -git -g ""'
 export FZF_DEFAULT_OPTS='--height=20 --reverse'
 
 # Start graphical server on tty1 if not already running

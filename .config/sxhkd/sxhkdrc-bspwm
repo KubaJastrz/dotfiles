@@ -1,0 +1,48 @@
+#
+# bspwm hotkeys
+#
+
+# quit/restart bspwm
+super + alt + {q,r}
+	bspc {quit,wm --reload}
+
+# close and kill
+super + {_,shift + }w
+	bspc node --{close,kill}
+
+# alternate between the tiled and monocle layout
+super + m
+	bspc desktop --layout next
+
+# set the window state
+super + {t,shift + t,s,f}
+	bspc node -t {tiled,pseudo_tiled,floating,fullscreen}
+
+# focus the node in the given direction
+super + {_,shift + }{Left,Down,Up,Right}
+	bspc node -{f,s} {west,south,north,east}
+
+# move the desktop to the next/previous monitor
+super + bracket{left,right}
+	bspwm-desktop --send-desktop-to {prev,next}
+
+# focus the last node/desktop
+super + {grave,Tab}
+	bspc {node,desktop} --focus last
+
+# _       focus or create given desktop
+# shift   send node to the given desktop
+super + {_,shift + }{1-9,0}
+	bspwm-desktop {--focus-desktop,--send-node-to} {1-9,10}
+
+# expand a window by moving one of its side outward
+super + alt + {Left,Down,Up,Right}
+	bspc node --resize {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# contract a window by moving one of its side inward
+super + alt + shift + {Left,Down,Up,Right}
+	bspc node --resize {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+# move a floating window
+super + ctrl + {Left,Down,Up,Right}
+	bspc node --move {-20 0,0 20,0 -20,20 0}
