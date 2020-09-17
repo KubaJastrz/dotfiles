@@ -10,4 +10,4 @@ else
 	polybar --reload top &
 fi
 
-echo "Bar 'top' launched'
+echo 'Bar "top" launched'

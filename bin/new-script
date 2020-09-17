@@ -1,6 +1,6 @@
 #!/bin/sh
 
-file="$HOME/.local/bin/$1"
+file="$HOME/bin/$1"
 
 [ -f "$file" ] && echo "Script $1 already exists" && exit 2
 

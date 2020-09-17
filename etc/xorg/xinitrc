@@ -1,0 +1,8 @@
+#!/bin/sh
+
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+Xresources="$XDG_CONFIG_HOME/xorg/resources"
+[ -f "$Xresources" ] && xrdb -merge "$Xresources"
+
+exec bspwm

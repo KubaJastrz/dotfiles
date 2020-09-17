@@ -1,0 +1,22 @@
+#!/bin/sh
+
+exec 2>/dev/null
+
+[ "$1" = y ] || {
+	printf 'Confirm? '
+	read -r y
+}
+
+[ "${1:-$y}" = y ] || echo 'Cancelled' && exit
+
+echo 'Deploying...'
+
+mkdir -p ~/etc ~/bin ~/opt ~/usr/cache
+
+ln -sf "$PWD/bin/"* ~/bin/
+ln -sf "$PWD/etc/"* ~/etc/
+ln -sf "$PWD/usr/"* ~/usr/
+
+echo 'Finished'
+
+:

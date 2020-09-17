@@ -1,0 +1,27 @@
+#!/bin/bash
+
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+dir=$1
+ignores=(
+  "$XDG_CONFIG_HOME/chromium/*"
+  "$XDG_CONFIG_HOME/nvm/*"
+  "$XDG_CONFIG_HOME/zsh-nvm/*"
+  "$XDG_CONFIG_HOME/Code - OSS/*"
+)
+
+list() {
+  find $@ -type f \
+    -not \( -path "${ignores[0]}" -prune \) \
+    -not \( -path "${ignores[1]}" -prune \) \
+    -not \( -path "${ignores[2]}" -prune \) \
+    -not \( -path "${ignores[3]}" -prune \)
+}
+
+if [ -z "$dir" ]; then
+  file=$(list "$HOME/bin/*" "$XDG_CONFIG_HOME/*" | fzf -q "$dir")
+else
+  file=$(list "$dir" | fzf -q "$dir")
+fi
+
+[ $? -eq 0 ] && $EDITOR "$file"
