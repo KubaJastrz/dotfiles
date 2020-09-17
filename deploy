@@ -3,11 +3,11 @@
 exec 2>/dev/null
 
 [ "$1" = y ] || {
-	printf 'Confirm? '
-	read -r y
+  printf 'Confirm? '
+  read -r y
 }
 
-[ "${1:-$y}" = y ] || echo 'Cancelled' && exit
+[ "${1:-$y}" = y ] || exit
 
 echo 'Deploying...'
 
@@ -16,6 +16,10 @@ mkdir -p ~/etc ~/bin ~/opt ~/usr/cache
 ln -sf "$PWD/bin/"* ~/bin/
 ln -sf "$PWD/etc/"* ~/etc/
 ln -sf "$PWD/usr/"* ~/usr/
+
+ln -sf "$PWD/.editorconfig" ~/.editorconfig
+ln -sf "$PWD/.profile" ~/.profile
+ln -sf "$PWD/.xinitrc" ~/.xinitrc
 
 echo 'Finished'
 

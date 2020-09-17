@@ -1,6 +1,7 @@
 #!/bin/sh
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 
 _ () { bspc config "$@"; }
 s () { pkill -x "$1"; { sleep 0.1; "$@"; } & }
@@ -42,5 +43,5 @@ s sxhkd
 sxhkd -c "$XDG_CONFIG_HOME/sxhkd/sxhkdrc-bspwm" &
 s dunst
 s picom
-$HOME/.config/polybar/launch.sh &
-xwallpaper --zoom $HOME/.local/share/wall.png
+"$XDG_CONFIG_HOME/polybar/launch.sh" &
+xwallpaper --zoom "$XDG_DATA_HOME/wall.png"
