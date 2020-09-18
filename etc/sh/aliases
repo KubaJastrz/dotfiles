@@ -1,11 +1,13 @@
 #!/bin/sh
 
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
 # enable aliases with sudo
 alias sudo='sudo '
 
 # shortcuts
 alias e="$EDITOR"
-alias v='vim'
+alias v='nvim'
 alias p='sudo pacman'
 alias :q='exit'
 
@@ -23,8 +25,8 @@ alias cal='cal -m'
 alias vscode='/usr/bin/code'
 
 # reloads
-alias r-alias="source $HOME/.config/aliasrc"
-alias r-profile="source $HOME/.profile"
+alias r-alias="source $XDG_CONFIG_HOME/sh/aliases"
+alias r-profile="source $XDG_CONFIG_HOME/sh/profile"
 alias r-zsh="exec zsh"
 alias r-wm="bspc wm -r"
 

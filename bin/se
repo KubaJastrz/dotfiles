@@ -11,7 +11,7 @@ ignores=(
 )
 
 list() {
-  find $@ -type f \
+find $@ \( -type l -o -type f \) \
     -not \( -path "${ignores[0]}" -prune \) \
     -not \( -path "${ignores[1]}" -prune \) \
     -not \( -path "${ignores[2]}" -prune \) \
@@ -19,9 +19,9 @@ list() {
 }
 
 if [ -z "$dir" ]; then
-  file=$(list "$HOME/bin/*" "$XDG_CONFIG_HOME/*" | fzf -q "$dir")
+  file=$(list "$HOME/bin/*" "$XDG_CONFIG_HOME/*" | fzf -q "$dir" --height=20 --reverse)
 else
-  file=$(list "$dir" | fzf -q "$dir")
+  file=$(list "$dir" | fzf -q "$dir" --height=20 --reverse)
 fi
 
 [ $? -eq 0 ] && $EDITOR "$file"

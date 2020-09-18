@@ -11,18 +11,15 @@ systemctl --user import-environment XDG_{CONFIG,DATA,CACHE}_HOME
 export PATH="$PATH:$(find "$HOME/bin" -type d | tr '\n' ':' | sed 's/:*$//')"
 
 # Default programs
-export EDITOR="vim"
-export TERMINAL="urxvt"
-export BROWSER="chromium"
+export EDITOR='nvim'
+export TERMINAL='urxvt'
+export BROWSER='chromium'
 
 # Clean up
-export ZDOTDIR="${XDG_CONFIG_HOME}/sh"
-export NVM_DIR="${XDG_CONFIG_HOME}/.config/nvm"
-export LESSHISTFILE="/dev/null"
+export ZDOTDIR="$XDG_CONFIG_HOME/sh"
+export NVM_DIR="$XDG_CONFIG_HOME/nvm"
+export LESSHISTFILE='/dev/null'
 export XAUTHORITY="/run/user/$UID/xauth"
-
-# Program settings
-export FZF_DEFAULT_OPTS='--height=20 --reverse'
 
 # Start graphical server on tty1 if not already running
 [ "$(tty)" = "/dev/tty1" ] && ! pidof Xorg >/dev/null 2>&1 && exec startx
