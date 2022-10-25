@@ -1,8 +1,0 @@
-#!/bin/sh
-
-file="$HOME/bin/$1"
-
-[ -f "$file" ] && echo "Script $1 already exists" && exit 2
-
-echo '#!/bin/sh' > $file
-chmod +x "$file"
