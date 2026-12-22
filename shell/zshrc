@@ -12,6 +12,11 @@ zstyle :prompt:pure:git:dirty color red
 zstyle :prompt:pure:environment:virtualenv show no
 prompt pure
 
+# skip git integration in AI sandboxes
+if [[ -n $AI_AGENT$CLAUDECODE$CURSOR_AGENT$GEMINI_CLI$OPENCODE ]]; then
+  zstyle :prompt:pure:git show no
+fi
+
 # Homebrew (optional)
 for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
   if [ -x "$_brew" ]; then
