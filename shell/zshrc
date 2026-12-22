@@ -4,6 +4,9 @@ fpath+="$HOME/.zsh/pure"
 autoload -Uz promptinit; promptinit
 
 export VIRTUAL_ENV_DISABLE_PROMPT=1
+zstyle :prompt:pure:user color yellow
+zstyle :prompt:pure:user:root color red
+zstyle :prompt:pure:host color yellow
 zstyle :prompt:pure:git:branch color white
 zstyle :prompt:pure:git:dirty color red
 zstyle :prompt:pure:environment:virtualenv show no
