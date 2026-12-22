@@ -3,21 +3,21 @@
 CachyOS:
 
 ```sh
-git clone --recurse-submodules https://github.com/KubaJastrz/dotfiles.git ~/code/dotfiles
+git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
 ~/code/dotfiles/setup cachyos
 ```
 
 macOS desktop:
 
 ```sh
-git clone --recurse-submodules https://github.com/KubaJastrz/dotfiles.git ~/code/dotfiles
+git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
 ~/code/dotfiles/setup macos-user
 ```
 
 macOS server:
 
 ```sh
-git clone --recurse-submodules https://github.com/KubaJastrz/dotfiles.git ~/code/dotfiles
+git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
 ~/code/dotfiles/setup macos-server
 ```
 
