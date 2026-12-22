@@ -1,0 +1,54 @@
+[core]
+	editor = nvim
+[init]
+	defaultBranch = main
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+	verbose = true
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[alias]
+	wip = !git add -A && git commit -m "wip" --no-verify
+	unwip = reset HEAD~1
+	amend = commit --amend
+	commit-fix = !git commit --edit --file \"$(git rev-parse --git-dir)/COMMIT_EDITMSG\"
+	commit-failed = commit -eF .git/COMMIT_EDITMSG
+	assume-unchanged = update-index --assume-unchanged
+	unassume-unchanged = update-index --no-assume-unchanged
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+[help]
+	autocorrect = prompt
+[rerere]
+	enabled = true
+	autoupdate = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+# Machine-local identity and overrides (not in git)
+[include]
+	path = ~/.gitconfig.local

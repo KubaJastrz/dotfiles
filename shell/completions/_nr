@@ -1,0 +1,9 @@
+#compdef nr
+
+_nr_completion() {
+  local -a completions
+  completions=("${(f)$(nr --completion $words[2,-1])}")
+  compadd -a completions
+}
+
+_nr_completion

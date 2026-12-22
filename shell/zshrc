@@ -1,0 +1,99 @@
+fpath+="$HOME/.zsh/completions"
+fpath+="$HOME/.zsh/pure"
+
+autoload -Uz promptinit; promptinit
+
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+zstyle :prompt:pure:git:branch color white
+zstyle :prompt:pure:git:dirty color red
+zstyle :prompt:pure:environment:virtualenv show no
+prompt pure
+
+# Homebrew (optional)
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  if [ -x "$_brew" ]; then
+    eval "$("$_brew" shellenv zsh)"
+    break
+  fi
+done
+unset _brew
+
+_source_first() {
+  local f
+  for f in "$@"; do
+    [ -n "$f" ] && [ -r "$f" ] || continue
+    source "$f"
+    return 0
+  done
+  return 1
+}
+
+_source_first \
+  /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+  "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh}"
+
+_source_first \
+  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh}"
+unset -f _source_first
+
+autoload -Uz compinit; compinit
+
+[ -r "$HOME/.config/uwsm/env" ] && source "$HOME/.config/uwsm/env"
+
+[ -s "$HOME/.aliasrc" ] && source "$HOME/.aliasrc"
+
+export PATH="$HOME/.local/bin:$PATH"
+
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' list-colors '${(s.:.)LS_COLORS}'
+zstyle ':completion:*' completer _complete _ignored _correct _approximate
+zstyle ':completion:*' menu select
+zmodload zsh/complist
+
+_comp_options+=(globdots)
+
+# History
+HISTFILE=~/.histfile
+HISTSIZE=100000
+SAVEHIST=$HISTSIZE
+HISTDUP=erase
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_FIND_NO_DUPS
+setopt HIST_SAVE_NO_DUPS
+export HISTORY_IGNORE="(\&|[bf]g|c|clear|history|exit|q|pwd|* --help)"
+
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+
+# Key bindings
+autoload -Uz select-word-style
+select-word-style bash
+
+bindkey -e
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey "^[[1;5A" history-search-backward
+bindkey "^[[1;5B" history-search-forward
+bindkey  "^[[H"   beginning-of-line
+bindkey  "^[[F"   end-of-line
+bindkey  "^[[3~"  delete-char
+
+autoload edit-command-line; zle -N edit-command-line
+bindkey '^e' edit-command-line
+
+# pnpm
+if [ -d "$HOME/.local/share/pnpm" ]; then
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+  case ":$PATH:" in
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+  esac
+fi
+
+# Machine-local overrides (not in git)
+[ -r "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

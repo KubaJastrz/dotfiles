@@ -1,0 +1,12 @@
+brew "zsh"
+brew "zsh-syntax-highlighting"
+brew "zsh-autosuggestions"
+brew "fzf"
+brew "gh"
+brew "htop"
+brew "neovim"
+brew "git-lfs"
+
+cask "ghostty"
+cask "1password"
+cask "obsidian"

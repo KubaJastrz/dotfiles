@@ -1,0 +1,4 @@
+[submodule "vendor/pure"]
+	path = vendor/pure
+	url = https://github.com/KubaJastrz/pure.git
+	branch = fork

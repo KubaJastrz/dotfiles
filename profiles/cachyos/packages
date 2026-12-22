@@ -1,0 +1,27 @@
+# shell
+zsh
+zsh-syntax-highlighting
+zsh-autosuggestions
+fzf
+github-cli
+git-lfs
+htop
+neovim
+
+# desktop
+hyprland
+xdg-desktop-portal-hyprland
+noctalia
+uwsm
+qt6ct
+bibata-cursor-theme-bin
+hyprpicker
+
+# apps
+ghostty
+1password
+obsidian
+superfile
+brave-bin
+dolphin
+gnome-calculator

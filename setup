@@ -1,0 +1,162 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROFILE=${1:-}
+
+info() { printf '%s\n' "$*"; }
+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+usage() {
+  cat <<'EOF'
+usage: ./setup <profile>
+
+profiles:
+  cachyos       CachyOS Hyprland desktop
+  macos-user    macOS with Ghostty, 1Password, Obsidian
+  macos-server  macOS Homebrew CLI only
+EOF
+}
+
+link() {
+  src=$1
+  dest=$2
+  mkdir -p "$(dirname "$dest")"
+  if [ -L "$dest" ]; then
+    rm -- "$dest"
+  elif [ -e "$dest" ]; then
+    info "skip $dest (exists, not a symlink)"
+    return 0
+  fi
+  ln -s "$src" "$dest"
+  info "link $dest -> $src"
+}
+
+ensure_pure() {
+  if [ -f "$ROOT/vendor/pure/pure.zsh" ]; then
+    return 0
+  fi
+  info "cloning KubaJastrz/pure..."
+  git -C "$ROOT" submodule update --init vendor/pure 2>/dev/null || \
+    git clone https://github.com/KubaJastrz/pure.git "$ROOT/vendor/pure"
+}
+
+ensure_yay() {
+  if command -v yay >/dev/null 2>&1; then
+    return 0
+  fi
+  if command -v pacman >/dev/null 2>&1; then
+    info "installing yay..."
+    sudo pacman -S --needed yay
+    return 0
+  fi
+  die "yay is required"
+}
+
+ensure_brew() {
+  if command -v brew >/dev/null 2>&1; then
+    return 0
+  fi
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$brew_bin" ]; then
+      eval "$("$brew_bin" shellenv)"
+      return 0
+    fi
+  done
+  info "installing Homebrew..."
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$brew_bin" ]; then
+      eval "$("$brew_bin" shellenv)"
+      return 0
+    fi
+  done
+  die "Homebrew installed but brew is not on PATH"
+}
+
+link_common() {
+  mkdir -p "$HOME/.zsh"
+  link "$ROOT/shell/zshrc" "$HOME/.zshrc"
+  link "$ROOT/shell/aliasrc" "$HOME/.aliasrc"
+  link "$ROOT/shell/completions" "$HOME/.zsh/completions"
+  link "$ROOT/vendor/pure" "$HOME/.zsh/pure"
+  for bin in "$ROOT"/bin/*; do
+    link "$bin" "$HOME/.local/bin/$(basename "$bin")"
+  done
+  link_apps git
+  for f in .zshrc.local .aliasrc.local; do
+    [ -e "$HOME/$f" ] && continue
+    printf '# Machine-local overrides, not in git\n' > "$HOME/$f"
+    info "create $HOME/$f"
+  done
+  if [ ! -e "$HOME/.gitconfig.local" ]; then
+    cat > "$HOME/.gitconfig.local" <<'EOF'
+# Machine-local git config, not in git
+[user]
+	name =
+	email =
+	signingkey = ~/.ssh/id_ed25519.pub
+EOF
+    info "create $HOME/.gitconfig.local (fill in [user])"
+  fi
+}
+
+link_apps() {
+  mkdir -p "$HOME/.config"
+  for app in "$@"; do
+    link "$ROOT/config/$app" "$HOME/.config/$app"
+  done
+}
+
+install_cachyos() {
+  ensure_yay
+  info "installing CachyOS packages..."
+  # shellcheck disable=SC2046
+  yay -S --needed $(grep -vE '^#|^$' "$ROOT/profiles/cachyos/packages")
+}
+
+install_macos() {
+  brewfile=$1
+  ensure_brew
+  info "installing Homebrew packages..."
+  brew bundle --file="$brewfile"
+}
+
+os=$(uname -s)
+
+case "$PROFILE" in
+  -h|--help)
+    usage
+    exit 0
+    ;;
+  "")
+    usage
+    exit 1
+    ;;
+  cachyos)
+    [ "$os" = Linux ] || die "cachyos profile requires Linux (found $os)"
+    install_cachyos
+    ensure_pure
+    link_common
+    link_apps ghostty hypr noctalia uwsm superfile
+    ;;
+  macos-user)
+    [ "$os" = Darwin ] || die "macos-user profile requires macOS (found $os)"
+    install_macos "$ROOT/profiles/macos-user/Brewfile"
+    ensure_pure
+    link_common
+    link_apps ghostty
+    ;;
+  macos-server)
+    [ "$os" = Darwin ] || die "macos-server profile requires macOS (found $os)"
+    install_macos "$ROOT/profiles/macos-server/Brewfile"
+    ensure_pure
+    link_common
+    ;;
+  *)
+    usage >&2
+    die "unknown profile: $PROFILE"
+    ;;
+esac
+
+info "done"

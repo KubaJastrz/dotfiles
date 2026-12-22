@@ -19,7 +19,7 @@ find $@ \( -type l -o -type f \) \
 }
 
 if [ -z "$dir" ]; then
-  file=$(list "$HOME/bin/*" "$XDG_CONFIG_HOME/*" | fzf -q "$dir" --height=20 --reverse)
+  file=$(list "$HOME/.local/bin/*" "$XDG_CONFIG_HOME/*" | fzf -q "$dir" --height=20 --reverse)
 else
   file=$(list "$dir" | fzf -q "$dir" --height=20 --reverse)
 fi

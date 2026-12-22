@@ -1,0 +1,99 @@
+#!/bin/sh
+
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+# enable aliases with sudo
+alias sudo='sudo '
+
+# shortcuts
+alias e="$EDITOR"
+alias v='nvim'
+alias :q='exit'
+alias npy='npx -y'
+alias nid='ni -D'
+alias p='pkgx'
+alias tazer='taze -r'
+
+# defaults
+alias ls='ls --color=auto'
+alias ll='ls -al'
+# alias cp='cp -iv'
+alias mv='mv -iv'
+# alias rm='rm -v'
+alias mkd='mkdir -pv'
+alias grep='grep --color=auto'
+# alias cal='cal -m'
+
+# linux-only
+[ -x /usr/bin/pacman ] && alias pacman='sudo pacman'
+[ -x /usr/bin/zeditor ] && alias zed='/usr/bin/zeditor'
+
+if [ -d "$HOME/.local/bin" ]; then
+  for bin in "$HOME/.local/bin"/*; do
+    [ -e "$bin" ] || continue
+    alias "$(basename "$bin")"="$bin"
+  done
+fi
+
+# reloads
+alias r-zsh='exec zsh'
+alias r-alias="source $HOME/.aliasrc"
+
+# git
+alias g='git'
+alias ga='git add'
+alias ga.='git add .'
+alias gaa='git add -A'
+alias gs='git status'
+co() {
+  if [ $# -eq 0 ]; then
+    git branch | grep -v "^\*" | fzf --height=20% --reverse --info=inline | xargs git checkout
+  else
+    git checkout "$@"
+  fi
+}
+alias gl='git pull'
+alias glr='git pull --rebase'
+alias gp='git push'
+alias gpn='git push --no-verify'
+alias gpnf='git push --no-verify --force-with-lease'
+alias gra='git rebase --abort'
+alias grc='git rebase --continue'
+alias grs='git rebase --skip'
+alias gcp='git cherry-pick'
+alias gcpn='git cherry-pick --no-commit'
+alias com='git checkout master && git pull'
+alias am='git commit --amend --no-edit'
+alias amn='git commit --amend --no-edit --no-verify'
+alias aam='git add -A && git commit --amend --no-edit'
+alias aamn='git add -A && git commit --amend --no-edit --no-verify'
+export GIT_MERGE_AUTOEDIT=no
+
+# docker
+alias dstop='docker stop $(docker ps -aq)'
+alias drun='docker run --rm -it'
+alias dc='docker-compose'
+alias dcrun='dc run --rm'
+alias dcruns='dc run --rm --service-ports'
+alias dcup='dc up -d'
+alias dclogs='dc logs -f'
+
+# utils
+alias path='echo -e ${PATH//:/\\n}'
+mcd() { mkdir -p "$1"; cd "$1" || return; }
+cdr() {
+  repo="$(git rev-parse --show-toplevel)" || return
+  cd "$repo" || return
+}
+pwdr() {
+  repo="$(git rev-parse --show-toplevel)" || return
+  printf '%s\n' "$repo"
+}
+wat() {
+  cat "$(command -v "$1")"
+}
+alias scr='jq .scripts package.json'
+alias cdc='cd ~/code'
+
+# Machine-local overrides (not in git)
+[ -r "$HOME/.aliasrc.local" ] && . "$HOME/.aliasrc.local"
