@@ -99,6 +99,9 @@ link_common() {
 EOF
     info "create $HOME/.gitconfig.local (fill in [user])"
   fi
+  if [ -x "$HOME/code/skills/link" ]; then
+    "$HOME/code/skills/link"
+  fi
 }
 
 link_apps() {
