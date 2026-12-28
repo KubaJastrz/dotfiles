@@ -126,6 +126,17 @@ install_vps() {
   sudo apt-get install -y $(grep -vE '^#|^$' "$ROOT/profiles/vps/packages")
 }
 
+set_login_shell() {
+  zsh_bin=$(command -v zsh) || die "zsh not found"
+  current=$(getent passwd "$(id -un)" | cut -d: -f7)
+  if [ "$current" = "$zsh_bin" ]; then
+    return 0
+  fi
+  info "changing login shell to $zsh_bin..."
+  grep -qx "$zsh_bin" /etc/shells || echo "$zsh_bin" | sudo tee -a /etc/shells >/dev/null
+  sudo chsh -s "$zsh_bin" "$(id -un)"
+}
+
 install_macos() {
   brewfile=$1
   ensure_brew
@@ -167,6 +178,7 @@ case "$PROFILE" in
   vps)
     [ "$os" = Linux ] || die "vps profile requires Linux (found $os)"
     install_vps
+    set_login_shell
     ensure_pure
     link_common
     ;;
