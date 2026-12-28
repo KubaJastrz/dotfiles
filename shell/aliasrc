@@ -27,13 +27,6 @@ alias grep='grep --color=auto'
 # linux-only
 [ -x /usr/bin/zeditor ] && alias zed='/usr/bin/zeditor'
 
-if [ -d "$HOME/.local/bin" ]; then
-  for bin in "$HOME/.local/bin"/*; do
-    [ -e "$bin" ] || continue
-    alias "$(basename "$bin")"="$bin"
-  done
-fi
-
 # reloads
 alias r-zsh='exec zsh'
 alias r-alias="source $HOME/.aliasrc"
