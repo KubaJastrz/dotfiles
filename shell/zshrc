@@ -79,7 +79,16 @@ setopt HIST_FIND_NO_DUPS
 setopt HIST_SAVE_NO_DUPS
 export HISTORY_IGNORE="(\&|[bf]g|c|clear|history|exit|q|pwd|* --help)"
 
-command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+if command -v fzf >/dev/null 2>&1; then
+  if fzf --zsh >/dev/null 2>&1; then
+    source <(fzf --zsh)
+  else
+    # fzf < 0.48 (e.g. Ubuntu apt) has no --zsh; use the packaged scripts
+    for f in /usr/share/doc/fzf/examples/{key-bindings,completion}.zsh; do
+      [ -r "$f" ] && source "$f"
+    done
+  fi
+fi
 
 # Key bindings
 autoload -Uz select-word-style
