@@ -1,30 +1,19 @@
 # dotfiles
 
-CachyOS:
-
 ```sh
+# Download
 git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
+
+# Install CachyOS
 ~/code/dotfiles/setup cachyos
-```
 
-macOS desktop:
-
-```sh
-git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
+# Install macOS desktop
 ~/code/dotfiles/setup macos-user
-```
 
-macOS server:
-
-```sh
-git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
+# Install macOS server
 ~/code/dotfiles/setup macos-server
-```
 
-VPS (Debian/Ubuntu, shell only):
-
-```sh
-git clone --recurse-submodules git@github.com:KubaJastrz/dotfiles.git ~/code/dotfiles
+# Install VPS (Debian/Ubuntu, shell only)
 ~/code/dotfiles/setup vps
 ```
 
