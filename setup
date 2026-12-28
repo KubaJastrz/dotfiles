@@ -15,6 +15,7 @@ profiles:
   cachyos       CachyOS Hyprland desktop
   macos-user    macOS with Ghostty, 1Password, Obsidian
   macos-server  macOS Homebrew CLI only
+  vps           Debian/Ubuntu server, shell only
 EOF
 }
 
@@ -118,6 +119,13 @@ install_cachyos() {
   yay -S --needed $(grep -vE '^#|^$' "$ROOT/profiles/cachyos/packages")
 }
 
+install_vps() {
+  command -v apt-get >/dev/null 2>&1 || die "vps profile requires apt (Debian/Ubuntu)"
+  info "installing apt packages..."
+  # shellcheck disable=SC2046
+  sudo apt-get install -y $(grep -vE '^#|^$' "$ROOT/profiles/vps/packages")
+}
+
 install_macos() {
   brewfile=$1
   ensure_brew
@@ -153,6 +161,12 @@ case "$PROFILE" in
   macos-server)
     [ "$os" = Darwin ] || die "macos-server profile requires macOS (found $os)"
     install_macos "$ROOT/profiles/macos-server/Brewfile"
+    ensure_pure
+    link_common
+    ;;
+  vps)
+    [ "$os" = Linux ] || die "vps profile requires Linux (found $os)"
+    install_vps
     ensure_pure
     link_common
     ;;
