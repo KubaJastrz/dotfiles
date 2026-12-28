@@ -46,10 +46,18 @@ alias gaa='git add -A'
 alias gs='git status'
 co() {
   if [ $# -eq 0 ]; then
-    git branch | grep -v "^\*" | fzf --height=20% --reverse --info=inline | xargs git checkout
-  else
-    git checkout "$@"
+    set -- "$(git branch | grep -v "^\*" | cut -c3- | fzf --height=20% --reverse --info=inline)"
+    [ -z "$1" ] && return
   fi
+  if [ $# -eq 1 ]; then
+    local wt
+    wt=$(git worktree list --porcelain | awk -v ref="refs/heads/$1" '/^worktree /{p=substr($0,10)} $0=="branch "ref{print p; exit}')
+    if [ -n "$wt" ]; then
+      cd "$wt"
+      return
+    fi
+  fi
+  git checkout "$@"
 }
 alias gl='git pull'
 alias glr='git pull --rebase'
