@@ -75,6 +75,22 @@ ensure_brew() {
   die "Homebrew installed but brew is not on PATH"
 }
 
+ensure_gh_signoff() {
+  if ! command -v gh >/dev/null 2>&1; then
+    info "skip gh-signoff (gh not installed)"
+    return 0
+  fi
+  if ! gh auth status >/dev/null 2>&1; then
+    info "skip gh-signoff (gh not logged in, run: gh auth login)"
+    return 0
+  fi
+  if gh extension list | grep -q 'basecamp/gh-signoff'; then
+    return 0
+  fi
+  info "installing gh-signoff..."
+  gh extension install basecamp/gh-signoff
+}
+
 link_common() {
   mkdir -p "$HOME/.zsh"
   link "$ROOT/shell/zshrc" "$HOME/.zshrc"
@@ -160,6 +176,7 @@ case "$PROFILE" in
     install_cachyos
     ensure_pure
     link_common
+    ensure_gh_signoff
     link_apps ghostty hypr noctalia uwsm superfile
     ;;
   macos-user)
@@ -167,6 +184,7 @@ case "$PROFILE" in
     install_macos "$ROOT/profiles/macos-user/Brewfile"
     ensure_pure
     link_common
+    ensure_gh_signoff
     link_apps ghostty
     ;;
   macos-server)
@@ -174,6 +192,7 @@ case "$PROFILE" in
     install_macos "$ROOT/profiles/macos-server/Brewfile"
     ensure_pure
     link_common
+    ensure_gh_signoff
     ;;
   vps)
     [ "$os" = Linux ] || die "vps profile requires Linux (found $os)"
@@ -181,6 +200,7 @@ case "$PROFILE" in
     set_login_shell
     ensure_pure
     link_common
+    ensure_gh_signoff
     ;;
   *)
     usage >&2
